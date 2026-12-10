@@ -7,6 +7,7 @@ name = "job-receipts"
 version = "1.1.0"
 description = "A page-by-page credit receipt for durable ecommerce extraction jobs."
 requires-python = ">=3.11"
+license = { text = "MIT" }
 dependencies = ["fastapi==0.141.1", "uvicorn==0.52.1", "mcp==1.29.0"]
 
 [project.optional-dependencies]
