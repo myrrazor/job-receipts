@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>job-receipts</title>
+    <link rel="icon" href="./assets/mark.svg" />
+    <link rel="stylesheet" href="./assets/style.css" />
+    <script src="./assets/app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header class="top">
+        <div>
+          <h1>job-receipts</h1>
+          <p class="muted">Synthetic catalog data</p>
+        </div>
+        <div class="actions">
+          <button id="tools">MCP setup</button
+          ><button class="primary" id="new">New job</button>
+        </div>
+      </header>
+      <div id="error" role="alert" hidden></div>
+      <section id="metrics" aria-label="Workspace credit balance"></section>
+      <div class="workspace">
+        <aside class="runs">
+          <div class="panel-title">
+            <h2>Recent jobs</h2>
+            <span id="run-count"></span>
+          </div>
+          <label class="search"
+            ><input
+              type="search"
+              id="search"
+              aria-label="Filter recent jobs"
+              placeholder="Find by catalog, ID or status"
+          /></label>
+          <div id="run-list"></div>
+        </aside>
+        <section id="receipt" aria-label="Selected job receipt"></section>
+      </div>
+    </main>
+    <dialog id="new-dialog" aria-labelledby="new-title">
+      <form id="new-form">
+        <div class="modal-head">
+          <h2 id="new-title">New job</h2>
+          <button type="button" aria-label="Close" data-close>Close</button>
+        </div>
+        <label>Catalog<select name="catalog" id="catalog"></select></label>
+        <label
+          >Source behavior<select name="scenario" id="scenario"></select
+        ></label>
+        <p class="hint" id="scenario-hint"></p>
+        <label
+          >Request key<input
+            name="key"
+            id="request-key"
+            required
+            pattern="[A-Za-z0-9._:\-]{1,96}"
+            maxlength="96"
+        /></label>
+        <p class="hint">
+          Submit the same inputs and key to reopen an existing job.
+        </p>
+        <div id="form-error" role="alert"></div>
+        <div class="total">
+          <span>Credits to reserve</span><strong id="hold"></strong>
+        </div>
+        <button class="primary" type="submit">Queue job</button>
+      </form>
+    </dialog>
+    <dialog id="tools-dialog" aria-labelledby="tools-title">
+      <div class="modal-head">
+        <h2 id="tools-title">MCP setup</h2>
+        <button aria-label="Close" data-close>Close</button>
+      </div>
+      <p>
+        For a local installation, give the stdio server the same database file
+        as the web server.
+      </p>
+      <code class="code"
+        >python -m parcel_ledger mcp --db /absolute/path/jobs.sqlite</code
+      >
+      <dl>
+        <dt>list_catalogs</dt>
+        <dd>List catalogs, page counts and prices.</dd>
+        <dt>submit_catalog</dt>
+        <dd>Queue a job with a request key.</dd>
+        <dt>recover_job</dt>
+        <dd>Queue only failed pages that can be retried.</dd>
+        <dt>get_receipt</dt>
+        <dd>Read the job's records, attempts and charges.</dd>
+      </dl>
+      <a href="./openapi.json" target="_blank" rel="noopener"
+        >REST API schema</a
+      >
+    </dialog>
+  </body>
+</html>
